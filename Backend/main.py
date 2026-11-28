@@ -1,6 +1,7 @@
 import subprocess # For clearing the terminal
 from mutagen.flac import FLAC # For flac files
 from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
+from Backend.Metadata import metadata_reader
 
 def clearTerminal():
     subprocess.run(["cls"], shell=True, check=False) # Clears terminal
@@ -64,13 +65,8 @@ def program():
             audio.save() # Saves the changes to the audio file
 
         if actionChoice == "2": # If the user wants to view metadata
-            if choice2.find("1") != -1: # If the user wants to view the title, using find method so that the user can select multiple metadata values to view
-                print(f"Audio file title: {cleanOutput(audio.getall('TIT2'))}") # Shows the title
-            if choice2.find("2") != -1: # If the user wants to view the artist(s)
-                print(f"Audio file artist: {cleanOutput(audio.getall('TPE1'))}") # Shows the artist(s)
-            if choice2.find("3") != -1: # If the user wants to view the album name
-                print(f"Audio file album: {cleanOutput(audio.getall('TALB'))}") # Shows the album name
-
+            metadata_reader.viewMetadataMP3(audio, choice2) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
+            
     if getFileType(song) == "flac": # If the file is a flac
         audio = FLAC(f"{directory}\\{song}") # Sets audio to the flac file in the directory
 
@@ -93,11 +89,6 @@ def program():
             audio.save() # Saves the changes to the audio file
 
         if actionChoice == "2": # If the user wants to view metadata
-            if choice2.find("1") != -1: # If the user wants to view the title
-                print(f"Audio file title: {cleanOutput(audio.tags.get('TITLE'))}") # Shows the title
-            if choice2.find("2") != -1: # If the user wants to view the artist(s)
-                print(f"Audio file artist: {cleanOutput(audio.tags.get('ARTIST'))}") # Shows the artist(s)
-            if choice2.find("3") != -1: # If the user wants to view the album name
-                print(f"Audio file album: {cleanOutput(audio.tags.get('ALBUM'))}") # Shows the album name
+            metadata_reader.viewMetadataFLAC(audio, choice2) # Calls the viewMetadataFLAC function from metadata_reader.py to view the metadata of the flac file
 
 program() # Runs the program
