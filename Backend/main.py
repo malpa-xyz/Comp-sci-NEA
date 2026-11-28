@@ -36,6 +36,8 @@ if actionChoice == "2":
 # choice1 = "3"
 # choice2 = "1,2,3"
 def program():
+    directory, song = getSong() # Gets the directory and song name from the user
+    
     if getFileType(song) == "mp3": # If the file is an mp3
         audio = ID3(f"{directory}\\{song}") # Sets audio to the mp3 file in the directory
 
@@ -94,5 +96,4 @@ def program():
             if choice2.find("3") != -1: # If the user wants to view the album name
                 print(f"Audio file album: {cleanOutput(audio.tags.get('ALBUM'))}") # Shows the album name
 
-directory, song = getSong() # Gets the directory and song name from the user
 program() # Runs the program
