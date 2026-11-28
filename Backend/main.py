@@ -14,8 +14,9 @@ def cleanOutput(input):
 # Doesn't work on mp3 artists but works on flac
 
 def getSong():
-    directory = input("Enter the directory path (e.g., Backend\\Music): ") # Asks for directory (Backend\\Music is for testing purposes)
+    directory = input("\nEnter the directory path (e.g., Backend\\Music): ") # Asks for directory (Backend\\Music is for testing purposes)
     song = input("Enter the song name (e.g., Cherry Bracelets.mp3, Cherry Bracelets.flac): ") # Asks for song name
+    print()
     return directory, song 
 
 # debugging
@@ -27,9 +28,9 @@ def getFileType(song):
 
 actionChoice = input("\nSelect whether you want to:\n\n1. Edit the meta data\n2. View the metadata\n\nEnter your choice(1-2): ") # Choose if you want to edit or view metadata
 if actionChoice == "1":
-    choice1 = input("\nSelect what metadata you want to edit:\n1. Audio file title\n2. Audio file artist\n3. Audio file album\nEnter your choice (1-3, choose one): ") # Choose what you want to edit
+    choice1 = input("\nSelect what metadata you want to edit:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n\nEnter your choice (1-3, choose one): ") # Choose what you want to edit
 if actionChoice == "2":
-    choice2 = input("\nSelect what file information you want to see:\n1. Audio file title\n2. Audio file artist\n3. Audio file album\nEnter your choices seperated by a comma and a space (1-3): ") # Choose what metadata you want to view
+    choice2 = input("\nSelect what file information you want to see:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n\nEnter your choices seperated by a comma and a space (1-3): ") # Choose what metadata you want to view
 
 # debugging
 # actionChoice = "2"
