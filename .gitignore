@@ -1,7 +1,12 @@
-
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-.env
+
+# IDE
 .vscode/
+
+# Temporary files
+*.log
+*.tmp
