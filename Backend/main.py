@@ -1,7 +1,8 @@
+from Backend.Metadata.metadata_writer import editMetadataFLAC, editMetadataMP3
 from Backend.Utilities.terminal import clearTerminal # For clearing the terminal
 from Backend.Utilities.formatting import cleanOutput # For formatting the output
 from mutagen.flac import FLAC # For flac files
-from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
+from mutagen.id3 import ID3 # For mp3 files
 from pathlib import Path
 from Backend.Metadata import metadata_reader
 
@@ -66,48 +67,16 @@ def program():
 
     if getFileType(songPath.name) == "mp3": # If the file is an mp3
         audio = ID3(songPath) # Sets audio to the mp3 file
-
         if actionChoice == "1": # If the user wants to edit metadata
-            if choice1 == "1": # If the user wants to edit the title
-                print(f"Current audio file title is: {cleanOutput(audio.getall('TIT2'))}") # Shows current title
-                newTitle = input("Enter the new title: ") # Takes in new title
-                audio.setall('TIT2', [TIT2(encoding=3, text=newTitle)]) # Replaces the title with the new title   
-
-            if choice1 == "2": # If the user wants to edit the artist
-                print(f"Current audio file artist is: {cleanOutput(audio.getall('TPE1'))}") # Shows current artist(s)
-                newArtist = input("Enter the new artist: ") # Takes in new artist
-                audio.setall('TPE1', [TPE1(encoding=3, text=newArtist)]) # Replaces the artist(s) with the new artist(s)
-
-            if choice1 == "3":
-                print(f"Current audio file album is: {cleanOutput(audio.getall('TALB'))}") # Shows current album name
-                newAlbum = input("Enter the new album: ") # Takes in new album name
-                audio.setall('TALB', [TALB(encoding=3, text=newAlbum)]) # Replaces the album name with the new album name
-                
-            audio.save() # Saves the changes to the audio file
+            editMetadataMP3(songPath, choice1) # Calls the editMetadataMP3 function from metadata_writer.py to edit the metadata of the mp3 file  
 
         if actionChoice == "2": # If the user wants to view metadata
             metadata_reader.viewMetadataMP3(audio, choice2) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
             
     if getFileType(songPath.name) == "flac": # If the file is a flac
-        audio = FLAC(songPath) # Sets audio to the flac file
-
+        audio = FLAC(songPath) # Sets audio to the flac file  
         if actionChoice == "1": # If the user wants to edit metadata
-            if choice1 == "1": # If the user wants to edit the title
-                print(f"Current audio file title is: {cleanOutput(audio.tags.get('TITLE'))}") # Shows current title
-                newTitle = input("Enter the new title: ") # Takes in new title
-                audio['TITLE'] = newTitle # Replaces the title with the new title
-
-            if choice1 == "2":
-                print(f"Current audio file artist is: {cleanOutput(audio.tags.get('ARTIST'))}") # Shows current artist(s)
-                newArtist = input("Enter the new artist: ") # Takes in new artist
-                audio['ARTIST'] = newArtist # Replaces the artist(s) with the new artist(s)
-
-            if choice1 == "3":
-                print(f"Current audio file album is: {cleanOutput(audio.tags.get('ALBUM'))}") # Shows current album name
-                newAlbum = input("Enter the new album: ") # Takes in new album name
-                audio['ALBUM'] = newAlbum # Replaces the album name with the new album name
-            
-            audio.save() # Saves the changes to the audio file
+            editMetadataFLAC(songPath, choice1) # Calls the editMetadataFLAC function from metadata_writer.py to edit the metadata of the flac file
 
         if actionChoice == "2": # If the user wants to view metadata
             metadata_reader.viewMetadataFLAC(audio, choice2) # Calls the viewMetadataFLAC function from metadata_reader.py to view the metadata of the flac file
