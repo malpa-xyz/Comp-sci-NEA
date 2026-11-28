@@ -3,8 +3,8 @@ from Backend.Utilities.formatting import cleanOutput
 from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
 from mutagen.flac import FLAC # For flac files
 
-def editMetadataMP3(choice):        
-    audio = ID3(getSong()) # Sets audio to the mp3 file, calls getSong function to get the song path from the user
+def editMetadataMP3(songPath, choice):
+    audio = ID3(songPath)
 
     if "1" in choice: # If the user wants to edit the title
         print(f"Current audio file title is: {cleanOutput(audio.getall('TIT2'))}") # Shows current title
@@ -23,13 +23,13 @@ def editMetadataMP3(choice):
         
     audio.save() # Saves the changes to the audio file
 
-def editMetadataFLAC(choice):
-        audio = FLAC(getSong()) # Sets audio to the flac file, calls getSong function to get the song path from the user
+def editMetadataFLAC(songPath, choice):
+    audio = FLAC(songPath)
 
-        if "1" in choice: # If the user wants to edit the title
-            print(f"Current audio file title is: {cleanOutput(audio.tags.get('TITLE'))}") # Shows current title
-            newTitle = input("Enter the new title: ") # Takes in new title
-            audio['TITLE'] = newTitle # Replaces the title with the new title
+    if "1" in choice: # If the user wants to edit the title
+        print(f"Current audio file title is: {cleanOutput(audio.tags.get('TITLE'))}") # Shows current title
+        newTitle = input("Enter the new title: ") # Takes in new title
+        audio['TITLE'] = newTitle # Replaces the title with the new title
 
         if "2" in choice:
             print(f"Current audio file artist is: {cleanOutput(audio.tags.get('ARTIST'))}") # Shows current artist(s)
