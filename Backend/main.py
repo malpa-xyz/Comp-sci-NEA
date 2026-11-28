@@ -1,19 +1,11 @@
-import subprocess # For clearing the terminal
+from Backend.Utilities.terminal import clearTerminal # For clearing the terminal
+from Backend.Utilities.formatting import cleanOutput # For formatting the output
 from mutagen.flac import FLAC # For flac files
 from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
 from pathlib import Path
 from Backend.Metadata import metadata_reader
 
-def clearTerminal():
-    subprocess.run(["cls"], shell=True, check=False) # Clears terminal
-
 clearTerminal() 
-
-def cleanOutput(input):
-    if isinstance(input, list): # Checks if input is a list 
-        return ", ".join(str(item) for item in input) # If its a list it joins the items with a comma and a space and ensures the input is returned as a string
-    return str(input).replace('\\', ', ') # Replaces backslashes with commas and ensures the input is returned as a string
-# Doesn't work on mp3 artists but works on flac
 
 def getSong():
     acceptedFormats = [".mp3", ".flac"] # Accepted file formats
@@ -47,7 +39,7 @@ def getSong():
                 continue # Repeats the loop
 
             if songPath.suffix.lower() not in acceptedFormats: # If the song path doesn't have an accepted file format
-                print("Error:\n\nInvalid file format. Accepted formats are: .mp3, .flac") # Error message
+                print("Error:\n\nUnsupported file format. Accepted formats are: .mp3, .flac") # Error message
                 continue # Repeats the loop
 
             return songPath  # Returns the full path of the song if all checks pass, this will change in futrure versions as directories will be used multiple times for batch editing and importing
