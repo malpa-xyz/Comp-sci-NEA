@@ -1,4 +1,4 @@
-from Backend.main import cleanOutput
+from Backend.Utilities.formatting import cleanOutput
 
 def viewMetadataMP3(audio, choice):
     if choice.find("1") != -1: # If the user wants to view the title, using find method so that the user can select multiple metadata values to view
