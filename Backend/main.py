@@ -1,6 +1,7 @@
 import subprocess # For clearing the terminal
 from mutagen.flac import FLAC # For flac files
 from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
+from pathlib import Path
 from Backend.Metadata import metadata_reader
 
 def clearTerminal():
@@ -15,14 +16,42 @@ def cleanOutput(input):
 # Doesn't work on mp3 artists but works on flac
 
 def getSong():
-    directory = input("\nEnter the directory path (e.g., Backend\\Music): ") # Asks for directory (Backend\\Music is for testing purposes)
-    song = input("Enter the song name (e.g., Cherry Bracelets.mp3, Cherry Bracelets.flac): ") # Asks for song name
-    print()
-    return directory, song 
+    acceptedFormats = [".mp3", ".flac"] # Accepted file formats
 
-# debugging
-# directory = "Backend\\Music" 
-# song = "Cherry Bracelets.mp3"
+    while True: # Loop ensures they enter a valid directory path and song name before continuing
+        directory = input("\nEnter the directory path (e.g., Backend\\Music): ").strip() # Asks for directory (Backend\\Music is for testing purposes), and strips and whitespace
+        if not directory: # If user doesn't enter anything
+            print("Directory path cannot be empty. Please enter a directory path.") # Error message
+            continue # Repeats the loop
+
+        directoryPath = Path(directory) # Converts the directory string to a Path object
+
+        if not directoryPath.exists(): # If the directory path doesn't exist
+            print("Error:\n\nDirectory does not exist. Please enter a valid directory path.") # Error message
+            continue # Repeats the loop
+
+        if not directoryPath.is_dir(): # If the path is not a directory
+            print("Error:\n\nThis is not a directory (folder). Please enter a valid directory path.") # Error message
+            continue # Repeats the loop
+
+        while True: # Loop ensures they enter a valid song name before continuing, inside the directory path loop so that they can re-enter a song name if they make a mistake without having to re-enter the directory path
+            song = input("Enter the song name (e.g., Cherry Bracelets.mp3, Cherry Bracelets.flac): ").strip() # Asks for song name, and strips any whitespace
+            if not song: # If user doesn't enter anything
+                print("Song name cannot be empty. Please enter a song name.") # Error message
+                continue # Repeats the loop
+
+            songPath = directoryPath / song # Combines the directory path and song name into a full path
+
+            if not songPath.exists(): # If the song path doesn't exist
+                print("Error:\n\nSong does not exist in the specified directory. Please enter a valid song name.") # Error message
+                continue # Repeats the loop
+
+            if songPath.suffix.lower() not in acceptedFormats: # If the song path doesn't have an accepted file format
+                print("Error:\n\nInvalid file format. Accepted formats are: .mp3, .flac") # Error message
+                continue # Repeats the loop
+
+            return songPath  # Returns the full path of the song if all checks pass, this will change in futrure versions as directories will be used multiple times for batch editing and importing
+
 
 def getFileType(song):
     return song.split(".")[-1].lower() # Gets the file type of the song by taking everything after the last dot
@@ -40,11 +69,11 @@ def getActionChoice():
 # choice2 = "1,2,3"
 
 def program():
-    directory, song = getSong() # Gets the directory and song name from the user
+    songPath = getSong() # Gets the full path of the song from the user
     actionChoice, choice1, choice2 = getActionChoice() # Gets the user's choice of action and metadata to edit/view
-    
-    if getFileType(song) == "mp3": # If the file is an mp3
-        audio = ID3(f"{directory}\\{song}") # Sets audio to the mp3 file in the directory
+
+    if getFileType(songPath.name) == "mp3": # If the file is an mp3
+        audio = ID3(songPath) # Sets audio to the mp3 file
 
         if actionChoice == "1": # If the user wants to edit metadata
             if choice1 == "1": # If the user wants to edit the title
@@ -67,8 +96,8 @@ def program():
         if actionChoice == "2": # If the user wants to view metadata
             metadata_reader.viewMetadataMP3(audio, choice2) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
             
-    if getFileType(song) == "flac": # If the file is a flac
-        audio = FLAC(f"{directory}\\{song}") # Sets audio to the flac file in the directory
+    if getFileType(songPath.name) == "flac": # If the file is a flac
+        audio = FLAC(songPath) # Sets audio to the flac file
 
         if actionChoice == "1": # If the user wants to edit metadata
             if choice1 == "1": # If the user wants to edit the title
