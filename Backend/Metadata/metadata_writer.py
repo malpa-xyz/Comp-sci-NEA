@@ -1,5 +1,5 @@
 from Backend.Utilities.formatting import cleanOutput
-from mutagen.id3 import ID3, TIT2, TPE1, TALB # For mp3 files
+from mutagen.id3 import ID3, TIT2, TPE1, TPE2, TALB, TDRC, TRCK, TCON # For mp3 files
 from mutagen.flac import FLAC # For flac files
 
 def editMetadataMP3(songPath, choice):
@@ -19,7 +19,27 @@ def editMetadataMP3(songPath, choice):
         print(f"Current audio file album is: {cleanOutput(audio.getall('TALB'))}") # Shows current album name
         newAlbum = input("Enter the new album: ") # Takes in new album name
         audio.setall('TALB', [TALB(encoding=3, text=newAlbum)]) # Replaces the album name with the new album name
-        
+
+    if "4" in choice:
+        print(f"Current audio file album artist is: {cleanOutput(audio.getall('TPE2'))}") # Shows current album artist
+        newAlbumArtist = input("Enter the new album artist: ") # Takes in new album artist
+        audio.setall('TPE2', [TPE2(encoding=3, text=newAlbumArtist)]) # Replaces the album artist with the new album artist
+
+    if "5" in choice:
+        print(f"Current audio file album date is: {cleanOutput(audio.getall('TDRC'))}") # Shows current album date
+        newAlbumDate = input("Enter the new album date: ") # Takes in new album date
+        audio.setall('TDRC', [TDRC(encoding=3, text=newAlbumDate)]) # Replaces the album date with the new album date
+
+    if "6" in choice:
+        print(f"Current audio file track number is: {cleanOutput(audio.getall('TRCK'))}") # Shows current track number
+        newTrackNumber = input("Enter the new track number: ") # Takes in new track number
+        audio.setall('TRCK', [TRCK(encoding=3, text=newTrackNumber)]) # Replaces the track number with the new track number
+
+    if "7" in choice:
+        print(f"Current audio file genre is: {cleanOutput(audio.getall('TCON'))}") # Shows current genre
+        newGenre = input("Enter the new genre: ") # Takes in new genre
+        audio.setall('TCON', [TCON(encoding=3, text=newGenre)]) # Replaces the genre with the new genre
+
     audio.save() # Saves the changes to the audio file
 
 def editMetadataFLAC(songPath, choice):
@@ -39,5 +59,25 @@ def editMetadataFLAC(songPath, choice):
         print(f"Current audio file album is: {cleanOutput(audio.tags.get('ALBUM'))}") # Shows current album name
         newAlbum = input("Enter the new album: ") # Takes in new album name
         audio['ALBUM'] = newAlbum # Replaces the album name with the new album name
+
+    if "4" in choice:
+        print(f"Current audio file album artist is: {cleanOutput(audio.tags.get('ALBUMARTIST'))}") # Shows current album artist
+        newAlbumArtist = input("Enter the new album artist: ") # Takes in new album artist
+        audio['ALBUMARTIST'] = newAlbumArtist # Replaces the album artist with the new album artist
+
+    if "5" in choice:
+        print(f"Current audio file album date is: {cleanOutput(audio.tags.get('DATE'))}") # Shows current album date
+        newAlbumDate = input("Enter the new album date: ") # Takes in new album date
+        audio['DATE'] = newAlbumDate # Replaces the album date with the new album date
+
+    if "6" in choice:
+        print(f"Current audio file track number is: {cleanOutput(audio.tags.get('TRACKNUMBER'))}") # Shows current track number
+        newTrackNumber = input("Enter the new track number: ") # Takes in new track number
+        audio['TRACKNUMBER'] = newTrackNumber # Replaces the track number with the new track number
+
+    if "7" in choice:
+        print(f"Current audio file genre is: {cleanOutput(audio.tags.get('GENRE'))}") # Shows current genre
+        newGenre = input("Enter the new genre: ") # Takes in new genre
+        audio['GENRE'] = newGenre # Replaces the genre with the new genre
     
     audio.save() # Saves the changes to the audio file

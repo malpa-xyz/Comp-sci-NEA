@@ -17,9 +17,9 @@ def getActionChoice():
     # choice2 = None # Initializes choice2 to None, will be used to store the user's choice of what metadata to view
     actionChoice = input("\nSelect whether you want to:\n\n1. Edit the meta data\n2. View the metadata\n\nEnter your choice(1-2): ") # Choose if you want to edit or view metadata
     if actionChoice == "1":
-        choice = input("\nSelect what metadata you want to edit:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n\nEnter your choice (1-3, choose one): ") # Choose what you want to edit
+        choice = input("\nSelect what metadata you want to edit:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n4. Audio file album artist\n5. Audio file album date\n6. Audio file track number\n7. Audio file genre\n\nEnter your choice (1-7, choose one): ") # Choose what you want to edit
     if actionChoice == "2":
-        choice = input("\nSelect what file information you want to see:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n\nEnter your choices seperated by a comma and a space (1-3): ") # Choose what metadata you want to view
+        choice = input("\nSelect what file information you want to see:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n4. Audio file album artist\n5. Audio file album date\n6. Audio file track number\n7. Audio file genre\n\nEnter your choices seperated by a comma and a space (1-7): ") # Choose what metadata you want to view
     return actionChoice, choice
 
 def program():
