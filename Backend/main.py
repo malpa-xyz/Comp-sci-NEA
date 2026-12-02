@@ -13,30 +13,60 @@ def getFileType(song):
 songPath = getSong() # Calls the getSong function from file_input.py to get the song path from the user
 
 def getActionChoice():
-    # choice1 = None # Initializes choice1 to None, will be used to store the user's choice of what metadata to edit
-    # choice2 = None # Initializes choice2 to None, will be used to store the user's choice of what metadata to view
-    actionChoice = input("\nSelect whether you want to:\n\n1. Edit the meta data\n2. View the metadata\n\nEnter your choice(1-2): ") # Choose if you want to edit or view metadata
-    if actionChoice == "1":
-        choice = input("\nSelect what metadata you want to edit:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n4. Audio file album artist\n5. Audio file album date\n6. Audio file track number\n7. Audio file genre\n\nEnter your choice (1-7, choose one): ") # Choose what you want to edit
-    if actionChoice == "2":
-        choice = input("\nSelect what file information you want to see:\n\n1. Audio file title\n2. Audio file artist\n3. Audio file album\n4. Audio file album artist\n5. Audio file album date\n6. Audio file track number\n7. Audio file genre\n\nEnter your choices seperated by a comma and a space (1-7): ") # Choose what metadata you want to view
+    while True:
+        actionChoice = int(input(
+            "\nSelect whether you want to:\n\n"
+            "1. Edit the metadata\n"
+            "2. View the metadata\n\n"
+            "Enter your choice (1-2): "
+        ).strip())
+        
+        if actionChoice == 1 or actionChoice == 2:
+            break
+
+        print("Invalid choice. Please enter 1 or 2.")
+
+    if actionChoice == 1:
+        choice = input("\nSelect what metadata you want to edit:" 
+            "\n\n1. Audio file title\n" 
+            "2. Audio file artist\n" 
+            "3. Audio file album\n" 
+            "4. Audio file album artist\n" 
+            "5. Audio file album date\n" 
+            "6. Audio file track number\n" 
+            "7. Audio file genre\n\n" 
+            "Enter your choice (1-7, choose one): "
+        ) # Choose what you want to edit
+        
+    if actionChoice == 2:
+        choice = input("\nSelect what metadata you want to view: " 
+            "\n\n1. Audio file title\n" 
+            "2. Audio file artist\n" 
+            "3. Audio file album\n" 
+            "4. Audio file album artist\n" 
+            "5. Audio file album date\n" 
+            "6. Audio file track number\n" 
+            "7. Audio file genre\n\n" 
+            "Enter your choice (1-7, choose one): "
+        ) # Choose what you want to view
+        
     return actionChoice, choice
 
 def program():
     actionChoice, choice = getActionChoice() # Gets the user's choice of action and metadata to edit/view
 
     if getFileType(songPath.name) == "mp3": # If the file is an mp3
-        if actionChoice == "1": # If the user wants to edit metadata
+        if actionChoice == 1: # If the user wants to edit metadata
             editMetadataMP3(songPath, choice) # Calls the editMetadataMP3 function from metadata_writer.py to edit the metadata of the mp3 file  
 
-        if actionChoice == "2": # If the user wants to view metadata
+        if actionChoice == 2: # If the user wants to view metadata
             viewMetadataMP3(songPath, choice) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
             
     if getFileType(songPath.name) == "flac": # If the file is a flac
-        if actionChoice == "1": # If the user wants to edit metadata
+        if actionChoice == 1: # If the user wants to edit metadata
             editMetadataFLAC(songPath, choice) # Calls the editMetadataFLAC function from metadata_writer.py to edit the metadata of the flac file
 
-        if actionChoice == "2": # If the user wants to view metadata
+        if actionChoice == 2: # If the user wants to view metadata
             viewMetadataFLAC(songPath, choice) # Calls the viewMetadataFLAC function from metadata_reader.py to view the metadata of the flac file
 
 program() # Runs the program
