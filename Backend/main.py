@@ -19,12 +19,12 @@ def getActionChoice():
             "1. Edit the metadata\n"
             "2. View the metadata\n\n"
             "Enter your choice (1-2): "
-        ).strip())
+        ).strip()) 
         
-        if actionChoice == 1 or actionChoice == 2:
+        if actionChoice == 1 or actionChoice == 2: # If the user enters a valid choice (1 or 2), break the loop
             break
 
-        print("Invalid choice. Please enter 1 or 2.")
+        print("Invalid choice. Please enter 1 or 2.") # Error message for invalid choice
 
     if actionChoice == 1:
         choice = input("\nSelect what metadata you want to edit:" 
