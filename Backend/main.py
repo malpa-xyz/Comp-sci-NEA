@@ -1,8 +1,6 @@
 from Backend.Metadata.metadata_writer import editMetadataFLAC, editMetadataMP3 # For editing the metadata of the audio files
 from Backend.Metadata.metadata_reader import viewMetadataMP3, viewMetadataFLAC # For viewing the metadata of the audio files
 from Backend.Utilities.terminal import clearTerminal # For clearing the terminal
-from mutagen.flac import FLAC # For flac files
-from mutagen.id3 import ID3 # For mp3 files
 from Backend.Utilities.file_input import getSong # For getting the song path from the user
 
 clearTerminal() 
