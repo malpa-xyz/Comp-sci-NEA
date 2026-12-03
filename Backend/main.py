@@ -27,7 +27,7 @@ def getActionChoice():
         print("Invalid choice. Please enter 1 or 2.") # Error message for invalid choice
 
     if actionChoice == 1:
-        choice = input("\nSelect what metadata you want to edit:" 
+        choice = input("\nSelect what metadata you want to edit (split with commas):" 
             "\n\n1. Audio file title\n" 
             "2. Audio file artist\n" 
             "3. Audio file album\n" 
@@ -37,9 +37,9 @@ def getActionChoice():
             "7. Audio file genre\n\n" 
             "Enter your choice (1-7, choose one): "
         ) # Choose what you want to edit
-        
+
     if actionChoice == 2:
-        choice = input("\nSelect what metadata you want to view: " 
+        choice = input("\nSelect what metadata you want to view (split with commas): " 
             "\n\n1. Audio file title\n" 
             "2. Audio file artist\n" 
             "3. Audio file album\n" 
@@ -49,24 +49,26 @@ def getActionChoice():
             "7. Audio file genre\n\n" 
             "Enter your choice (1-7, choose one): "
         ) # Choose what you want to view
-        
-    return actionChoice, choice
+
+    choices = {item.strip() for item in choice.split(",")}
+    
+    return actionChoice, choices
 
 def program():
-    actionChoice, choice = getActionChoice() # Gets the user's choice of action and metadata to edit/view
+    actionChoice, choices = getActionChoice() # Gets the user's choice of action and metadata to edit/view
 
     if getFileType(songPath.name) == "mp3": # If the file is an mp3
         if actionChoice == 1: # If the user wants to edit metadata
-            editMetadataMP3(songPath, choice) # Calls the editMetadataMP3 function from metadata_writer.py to edit the metadata of the mp3 file  
+            editMetadataMP3(songPath, choices) # Calls the editMetadataMP3 function from metadata_writer.py to edit the metadata of the mp3 file  
 
         if actionChoice == 2: # If the user wants to view metadata
-            viewMetadataMP3(songPath, choice) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
+            viewMetadataMP3(songPath, choices) # Calls the viewMetadataMP3 function from metadata_reader.py to view the metadata of the mp3 file
             
     if getFileType(songPath.name) == "flac": # If the file is a flac
         if actionChoice == 1: # If the user wants to edit metadata
-            editMetadataFLAC(songPath, choice) # Calls the editMetadataFLAC function from metadata_writer.py to edit the metadata of the flac file
+            editMetadataFLAC(songPath, choices) # Calls the editMetadataFLAC function from metadata_writer.py to edit the metadata of the flac file
 
         if actionChoice == 2: # If the user wants to view metadata
-            viewMetadataFLAC(songPath, choice) # Calls the viewMetadataFLAC function from metadata_reader.py to view the metadata of the flac file
+            viewMetadataFLAC(songPath, choices) # Calls the viewMetadataFLAC function from metadata_reader.py to view the metadata of the flac file
 
 program() # Runs the program
