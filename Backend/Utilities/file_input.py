@@ -19,15 +19,21 @@ def getSong():
             print("Error:\n\nThis is not a directory (folder). Please enter a valid directory path.") # Error message
             continue # Repeats the loop
 
-        while True: # Loop ensures they enter a valid song name before continuing, inside the directory path loop so that they can re-enter a song name if they make a mistake without having to re-enter the directory path
-            song = input("Enter the song name (e.g., Cherry Bracelets.mp3, Cherry Bracelets.flac): ").strip() # Asks for song name, and strips any whitespace
+        while True: 
+
+            # Loop ensures they enter a valid song name before continuing, 
+            # inside the directory path loop so that they can re-enter a song name
+            # if they make a mistake without having to re-enter the directory path
+            
+            song = input("Enter the song name (e.g., Cherry Bracelets.mp3, Cherry Bracelets.flac)" 
+                "(if this is the wrong directory press Enter): ").strip() # Asks for song name, and strips any whitespace
+            
             if not song: # If user doesn't enter anything
-                print("Song name cannot be empty. Please enter a song name.") # Error message
-                continue # Repeats the loop
+                break # Breaks the song name loop if they don't enter anything, allowing them to re-enter the directory path
 
             songPath = directoryPath / song # Combines the directory path and song name into a full path
 
-            if not songPath.exists(): # If the song path doesn't exist
+            if not songPath.is_file(): # If the song  doesn't exist
                 print("Error:\n\nSong does not exist in the specified directory. Please enter a valid song name.") # Error message
                 continue # Repeats the loop
 
@@ -35,4 +41,7 @@ def getSong():
                 print("Error:\n\nUnsupported file format. Accepted formats are: .mp3, .flac") # Error message
                 continue # Repeats the loop
 
-            return songPath  # Returns the full path of the song if all checks pass, this will change in futrure versions as directories will be used multiple times for batch editing and importing
+            return songPath 
+            # Returns the full path of the song if all checks pass, 
+            # this will change in futrure versions as directories will
+            # be used multiple times for batch editing and importing
