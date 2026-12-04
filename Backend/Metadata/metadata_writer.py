@@ -52,8 +52,14 @@ def editMetadataFLAC(songPath, choice):
 
     if "2" in choice:
         print(f"Current audio file artist is: {cleanOutput(audio.tags.get('ARTIST'))}") # Shows current artist(s)
-        newArtist = input("Enter the new artist: ") # Takes in new artist
-        audio['ARTIST'] = newArtist # Replaces the artist(s) with the new artist(s)
+        newArtist = input("Enter the new artists (split with commas): ") # Takes in new artist
+
+        newArtistList = [artist.strip() for artist in newArtist.split(",")] 
+        # Splits the new artist(s) by commas and strips any whitespace,
+        # necessary because FLAC files can have multiple artists instead of
+        #  using a single string with a seperator like mp3
+
+        audio['ARTIST'] = newArtistList # Replaces the artist(s) with the new artist(s)
 
     if "3" in choice:
         print(f"Current audio file album is: {cleanOutput(audio.tags.get('ALBUM'))}") # Shows current album name
